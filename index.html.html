@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GUIDE S.I.R. Tengnoupal - Event Entry Form</title>
+    <style>
+        :root {
+            --primary-blue: #1e3a8a;
+            --secondary-green: #166534;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --border-color: #cbd5e1;
+            --text-color: #1e293b;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .header {
+            background: linear-gradient(120deg, #0f2f6e 0%, #1e40af 58%, #166534 160%);
+            color: white;
+            padding: 28px 32px;
+            border-bottom: 5px solid #fbbf24;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .header-mark {
+            width: 52px;
+            height: 52px;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 22px;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.12);
+            flex: 0 0 auto;
+        }
+
+        .header-content {
+            min-width: 0;
+        }
+
+        .header h1 {
+            margin: 0 0 6px 0;
+            font-size: clamp(21px, 3vw, 28px);
+            letter-spacing: 0.3px;
+        }
+
+        .header p {
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.5;
+            opacity: 0.92;
+        }
+
+        .form-container {
+            padding: 30px;
+        }
+
+        .form-section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 6px;
+            margin-bottom: 20px;
+            margin-top: 10px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 6px;
+            color: #334155;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="date"],
+        select,
+        textarea {
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 14px;
+            background-color: #fff;
+            color: var(--text-color);
+            transition: all 0.2s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        input[type="date"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 6px 0;
+        }
+
+        .radio-group label {
+            font-weight: normal;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        button {
+            padding: 11px 24px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            border: none;
+        }
+
+        .btn-cancel {
+            background-color: #e2e8f0;
+            color: #475569;
+        }
+
+        .btn-cancel:hover {
+            background-color: #cbd5e1;
+        }
+
+        .btn-report {
+            background-color: #0284c7;
+            color: white;
+        }
+
+        .btn-report:hover {
+            background-color: #0369a1;
+        }
+
+        .btn-submit {
+            background-color: var(--secondary-green);
+            color: white;
+        }
+
+        .btn-submit:hover {
+            background-color: #14532d;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 22px 20px;
+                align-items: flex-start;
+            }
+            .header-mark {
+                width: 42px;
+                height: 42px;
+                font-size: 18px;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            .btn-container {
+                flex-direction: column;
+            }
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div class="header-mark" aria-hidden="true">G</div>
+        <div class="header-content">
+            <h1>GUIDE S.I.R. Tengnoupal</h1>
+            <p>Event and Management System &mdash; Guided Updation, Inclusion, Documentation and Evidence Support</p>
+        </div>
+    </div>
+
+    <div class="form-container">
+        <form id="sirForm">
+            
+            <div class="form-section-title">General Information</div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="sno">S.No. (System-Generated)</label>
+                    <input type="text" id="sno" name="sno" value="SIR-2026-00124" readonly style="background-color: #f1f5f9; color: #64748b;">
+                </div>
+                <div class="form-group">
+                    <label for="event_type">Event / Type *</label>
+                    <select id="event_type" name="event_type" required>
+                        <option value="" disabled selected>Select Event Type</option>
+                        <option value="Voter List Updation">Voter List Updation</option>
+                        <option value="Inclusion / New Registration">Inclusion / New Registration</option>
+                        <option value="Documentation Support">Documentation Support</option>
+                        <option value="Evidence Support for Claims">Evidence Support for Claims</option>
+                        <option value="Notice to Hearing Assistance">Notice to Hearing Assistance</option>
+                    </select>
+					</div>
+				<div class="form-group">
+                    <label for="timeline_date">Event date *</label>
+                <input type="date" id="event_date" name="event_date" required>
+                </div>
+								
+                </div>
+            <div class="form-row full">
+                <div class="form-group">
+                    <label for="event_location">Event Location *</label>
+                    <input type="text" id="event_location" name="event_location" placeholder="e.g., Tengnoupal Community Hall" required>
+                </div>
+            </div>
+
+            <div class="form-row full">
+                <div class="form-group">
+                    <label for="key_activities">Key Activities *</label>
+                    <textarea id="key_activities" name="key_activities" placeholder="Enter detailed description of activities..." required></textarea>
+                </div>
+            </div>
+
+            <div class="form-section-title">Timeline & Personnel</div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Timeline / Status *</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="timeline_status" value="Reviewing" checked> Reviewing</label>
+                        <label><input type="radio" name="timeline_status" value="In-progress"> In-progress</label>
+                        <label><input type="radio" name="timeline_status" value="Verification"> Verification</label>
+                        <label><input type="radio" name="timeline_status" value="Ongoing"> Ongoing</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="timeline_date">Target Date</label>
+                    <input type="date" id="target_date" name="target_date">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="assigned_officer">Assigned Officer *</label>
+                    <input type="text" id="assigned_officer" name="assigned_officer" placeholder="e.g., Officer A. Khan" required>
+                </div>
+                <div class="form-group">
+                    <label for="designation">Designation *</label>
+                    <input type="text" id="designation" name="designation" placeholder="e.g., BDO Tengnoupal" required>
+                </div>
+            </div>
+
+            <div class="form-section-title">Target Metrics & Feedback</div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="total_targeted">Total Targeted *</label>
+                    <input type="number" id="total_targeted" name="total_targeted" min="0" value="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="total_achieved">Total Achieved *</label>
+                    <input type="number" id="total_achieved" name="total_achieved" min="0" value="0" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="total_pending">Total Pending *</label>
+                    <input type="number" id="total_pending" name="total_pending" min="0" value="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="voters_feedback">Voters Feedback</label>
+                    <select id="voters_feedback" name="voters_feedback">
+                        <option value="" disabled selected>Select Feedback Status</option>
+                        <option value="Confirmed">Confirmed</option>
+                        <option value="Processed">Processed</option>
+                        <option value="Excellent">Excellent</option>
+                        <option value="Provided">Provided</option>
+                        <option value="Supported">Supported</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="btn-container">
+                <button type="reset" class="btn-cancel">Cancel</button>
+                <button type="button" id="btnReport" class="btn-report">Download Excel Report</button>
+				 
+                <button type="submit" class="btn-submit">Submit Entry</button>
+				
+				
+
+            </div>
+        </form>
+    </div>
+</div>
+<iframe name="google-sheet-submit-frame" style="display:none;"></iframe>
+
+<script>
+    document.getElementById('btnReport').addEventListener('click', function() {
+        // Collect form field values
+        const sno = document.getElementById('sno').value;
+        const eventType = document.getElementById('event_type').value || 'N/A';
+        const eventLocation = document.getElementById('event_location').value || 'N/A';
+        const keyActivities = document.getElementById('key_activities').value.replace(/(\r\n|\n|\r)/gm, " ") || 'N/A';
+        
+        const timelineStatus = document.querySelector('input[name="timeline_status"]:checked')?.value || 'N/A';
+        const timelineDate = document.getElementById('timeline_date').value || 'N/A';
+        const assignedOfficer = document.getElementById('assigned_officer').value || 'N/A';
+        const designation = document.getElementById('designation').value || 'N/A';
+        
+        const totalTargeted = document.getElementById('total_targeted').value || 0;
+        const totalAchieved = document.getElementById('total_achieved').value || 0;
+        const totalPending = document.getElementById('total_pending').value || 0;
+        const votersFeedback = document.getElementById('voters_feedback').value || 'N/A';
+
+        // Define CSV headers and row data compatible with Excel
+        const headers = ["S.No.", "Event Type", "Event Location", "Key Activities", "Timeline Status", "Target Date", "Assigned Officer", "Designation", "Total Targeted", "Total Achieved", "Total Pending", "Voters Feedback"];
+        const values = [sno, eventType, eventLocation, `"${keyActivities}"`, timelineStatus, timelineDate, `"${assignedOfficer}"`, `"${designation}"`, totalTargeted, totalAchieved, totalPending, votersFeedback];
+
+        let csvContent = "data:text/csv;charset=utf-8," 
+            + headers.join(",") + "\n" 
+            + values.join(",");
+
+        // Create a hidden download link and click it automatically
+        const encodedUri = encodeURI(csvContent);
+        const link = document.createElement("a");
+        link.setAttribute("href", encodedUri);
+        link.setAttribute("download", `SIR_Report_${sno}.csv`);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    });
+
+    // Optional handler for form submission
+   const GOOGLE_SCRIPT_URL =
+  'https://script.google.com/macros/s/AKfycbx5HglHRw1ILTaS49HEbFzB_qYu3wKZ-u56ijLEPDjR9Mz-sm02R49_P8DLIHF0ADg6/exec';
+
+const form = document.getElementById('sirForm');
+
+form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const submitButton = form.querySelector('.btn-submit');
+    submitButton.disabled = true;
+    submitButton.textContent = 'Saving...';
+
+    // Send the fields directly to Apps Script using POST.
+    form.action = GOOGLE_SCRIPT_URL;
+    form.method = 'POST';
+    form.target = 'google-sheet-submit-frame';
+    form.submit();
+
+    setTimeout(function () {
+        alert('Entry submitted. Please check the Google Sheet.');
+        form.reset();
+        submitButton.disabled = false;
+        submitButton.textContent = 'Submit Entry';
+    }, 1000);
+});
+
+
+</script>
+
+</body>
+</html>
